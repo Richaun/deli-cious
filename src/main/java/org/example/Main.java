@@ -5,7 +5,7 @@ package org.example;
 public class Main {
     public static void main(String[] args) {System.out.println(SandwichSize.NINE.getLabel());
         System.out.println(SandwichSize.NINE.getPriceMultiplier());
-        for (SandwichSize size : Bread.TORTILLA.getAllowedSizes()) {
+        for (SandwichSize size : Bread.FRENCH.getAllowedSizes()) {
             System.out.println(size.getLabel());
         }
     }
