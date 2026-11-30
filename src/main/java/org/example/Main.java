@@ -1,12 +1,20 @@
 package org.example;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
-    public static void main(String[] args) {System.out.println(SandwichSize.NINE.getLabel());
+    public static void main(String[] args) {
+
+        // Test 1: SandwichSize
+        System.out.println(SandwichSize.NINE.getLabel());
         System.out.println(SandwichSize.NINE.getPriceMultiplier());
-        for (SandwichSize size : Bread.FRENCH.getAllowedSizes()) {
+
+        // Test 2: Bread
+        for (SandwichSize size : Bread.TORTILLA.getAllowedSizes()) {
             System.out.println(size.getLabel());
         }
+
+        // Test 3: SandwichType price math
+        double price = SandwichType.TURKEY.getFullSizePrice() * SandwichSize.NINE.getPriceMultiplier();
+        System.out.println(price);
+        System.out.println(SandwichType.PHILLY.getLabel());
     }
 }
