@@ -2,14 +2,14 @@ package org.example;
 
 public class CustomSandwich extends Sandwich {
     private final SandwichType meat;
-    private final boolean doubleMeat;
+    private final SandwichType secondMeat; // null if the customer didn't pick one
     private final boolean doubleCheese;
 
-    public CustomSandwich(SandwichType meat, Bread bread, SandwichSize size,
-                          boolean toasted, boolean doubleMeat, boolean doubleCheese) {
+    public CustomSandwich(SandwichType meat, SandwichType secondMeat, Bread bread,
+                          SandwichSize size, boolean toasted, boolean doubleCheese) {
         super(SandwichType.CUSTOM, bread, size, toasted);
         this.meat = meat;
-        this.doubleMeat = doubleMeat;
+        this.secondMeat = secondMeat;
         this.doubleCheese = doubleCheese;
     }
 
@@ -17,8 +17,8 @@ public class CustomSandwich extends Sandwich {
         return meat;
     }
 
-    public boolean hasDoubleMeat() {
-        return doubleMeat;
+    public SandwichType getSecondMeat() {
+        return secondMeat;
     }
 
     public boolean hasDoubleCheese() {
@@ -27,14 +27,18 @@ public class CustomSandwich extends Sandwich {
 
     @Override
     public String getName() {
-        return getSize().getLabel() + " Custom (" + meat.getLabel() + ")";
+        String meats = meat.getLabel();
+        if (secondMeat != null) {
+            meats += " + " + secondMeat.getLabel();
+        }
+        return getSize().getLabel() + " Custom (" + meats + ")";
     }
 
     @Override
     public double getPrice() {
         double multiplier = getSize().getPriceMultiplier();
         double price = meat.getFullSizePrice() * multiplier;
-        if (doubleMeat) {
+        if (secondMeat != null) {
             price += 3.00 * multiplier;
         }
         if (doubleCheese) {
