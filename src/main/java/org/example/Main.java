@@ -48,5 +48,39 @@ public class Main {
         Product cola = new Drink(DrinkSize.LARGE, "Coca-Cola");
         System.out.println(cola.getName());
         System.out.println(cola.getPrice());
+
+        // Test 9: Sandwich
+        System.out.println("--- Test 9: Sandwich ---");
+        Sandwich s = new Sandwich(SandwichType.TURKEY, Bread.FRENCH, SandwichSize.NINE, true);
+        System.out.println(s.getName());
+        System.out.println(s.getPrice());
+        s.addTopping(new Topping("Avocado", 1.50));
+        System.out.println(s.getPrice());
+        s.setSize(SandwichSize.SIX);
+        System.out.println(s.getPrice());
+
+        // Test 10: CustomSandwich
+        System.out.println("--- Test 10: CustomSandwich ---");
+        CustomSandwich c = new CustomSandwich(SandwichType.TURKEY, Bread.FRENCH,
+                SandwichSize.TWELVE, true, true, false);
+        System.out.println(c.getName());
+        System.out.println(c.getPrice());
+        Sandwich regular = new Sandwich(SandwichType.TURKEY, Bread.FRENCH, SandwichSize.TWELVE, true);
+        System.out.println(regular.getPrice());
+
+        // Test 11: PaymentMethod and ReceiptOption
+        System.out.println("--- Test 11: PaymentMethod and ReceiptOption ---");
+        System.out.println(PaymentMethod.EBT.getLabel());
+        System.out.println(ReceiptOption.PRINT_AND_EMAIL.getLabel());
+
+        // Test 12: Order
+        System.out.println("--- Test 12: Order ---");
+        Order order = new Order();
+        System.out.println(order.isValid());
+        order.addItem(new Chips("Cheetos Crunchy"));
+        System.out.println(order.isValid());
+        order.addItem(new Drink(DrinkSize.LARGE, "Sprite"));
+        order.addItem(new Sandwich(SandwichType.TURKEY, Bread.FRENCH, SandwichSize.NINE, true));
+        System.out.println(order.getTotal());
     }
 }
