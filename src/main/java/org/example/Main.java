@@ -42,5 +42,11 @@ public class Main {
         System.out.println("--- Test 7: DrinkSize ---");
         System.out.println(DrinkSize.MEDIUM.getLabel());
         System.out.println(DrinkSize.MEDIUM.getPrice());
+
+        // Test 8: Drink
+        System.out.println("--- Test 8: Drink ---");
+        Product cola = new Drink(DrinkSize.LARGE, "Coca-Cola");
+        System.out.println(cola.getName());
+        System.out.println(cola.getPrice());
     }
 }
