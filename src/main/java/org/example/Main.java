@@ -37,5 +37,10 @@ public class Main {
         Product bag = new Chips("Cheetos Crunchy");
         System.out.println(bag.getName());
         System.out.println(bag.getPrice());
+
+        // Test 7: DrinkSize
+        System.out.println("--- Test 7: DrinkSize ---");
+        System.out.println(DrinkSize.MEDIUM.getLabel());
+        System.out.println(DrinkSize.MEDIUM.getPrice());
     }
 }
