@@ -31,5 +31,11 @@ public class Main {
         System.out.println(ToppingMenu.PRODUCE.size());
         System.out.println(ToppingMenu.SAUCES.get(0).getName());
         System.out.println(ToppingMenu.CHEESES.get(6).getName());
+
+        // Test 6: Chips
+        System.out.println("--- Test 6: Chips ---");
+        Product bag = new Chips("Cheetos Crunchy");
+        System.out.println(bag.getName());
+        System.out.println(bag.getPrice());
     }
 }
